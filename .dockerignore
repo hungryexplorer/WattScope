@@ -1,0 +1,22 @@
+# Only application build inputs may enter the Docker build context.
+**
+!Dockerfile
+!frontend/
+!frontend/**
+!backend/
+!backend/**
+!examples/
+!examples/four-intervals.csv
+**/.env
+**/.env.*
+**/.npmrc
+**/.git
+**/node_modules
+**/target
+**/dist
+**/coverage
+**/uploads
+**/pgdata
+**/test-results
+**/playwright-report
+**/*.log
