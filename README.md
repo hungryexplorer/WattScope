@@ -62,9 +62,9 @@ The client uses React, strict TypeScript, Vite and Apache ECharts. The server us
 bash scripts/smoke.sh --browser
 ```
 
-Use `mvnw.cmd -B verify` in Windows PowerShell from `backend`. The default backend integration tests need a Docker engine for Testcontainers. The [contributing guide](CONTRIBUTING.md) includes a native PostgreSQL option, separate development processes and instructions for repackaging the JAR.
+Use `.\mvnw.cmd -B verify` in Windows PowerShell from `backend`. The default backend integration tests need a Docker engine for Testcontainers. The [contributing guide](CONTRIBUTING.md) includes a native PostgreSQL option, separate development processes and instructions for repackaging the JAR.
 
-The isolated smoke test creates a fresh Compose project, tests import limits, pricing and export, restarts it, runs the browser workflow, then tests a database outage. It cleans up its own project and volume. It needs Python 3.9+ and Bash. PRs and default-branch pushes run the [CI workflow](.github/workflows/ci.yml).
+The isolated smoke test creates a fresh Compose project, tests import limits, pricing and export, restarts it, runs the browser workflow, then tests a database outage. It cleans up its own project and volume. It needs Python 3.9+ and Bash. On the hosted Linux runner, CI also starts a fresh deployment with the Bash launcher and reopens it with the PowerShell launcher. [GitHub Actions runs](https://github.com/hungryexplorer/WattScope/actions/workflows/ci.yml)
 
 See the [architecture and ER diagram](docs/architecture.md), [OpenAPI contract](docs/openapi.yaml), [release notes](docs/release-0.1.0.md) and [verification record](docs/verification.md).
 

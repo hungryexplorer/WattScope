@@ -1,6 +1,6 @@
 # WattScope v0.1.0
 
-The initial local release covers a meter and device registry, deterministic simulation, CSV ingestion, a dashboard, historical trends, flat and time-of-use cost estimates, and CSV export. See the [verification record](verification.md) for the tested environments and outstanding deployment checks.
+The initial version covers a meter and device registry, deterministic simulation, CSV ingestion, a dashboard, historical trends, flat and time-of-use cost estimates, and CSV export. The [verification record](verification.md) links to the hosted Docker and GitHub Actions results and describes the native Windows checks.
 
 ## First installation
 

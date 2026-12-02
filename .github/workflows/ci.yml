@@ -82,6 +82,20 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Exercise the packaged app and live API contract
         run: bash scripts/smoke.sh --browser
+      - name: Verify the README launchers against Docker Engine
+        env:
+          COMPOSE_PROJECT_NAME: wattscope-quickstart-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          test ! -e .env
+          trap 'if [[ -f .env ]]; then docker compose down --volumes; fi' EXIT
+          bash scripts/start.sh
+          config_hash=$(sha256sum .env)
+          test "$(docker compose port app 8080)" = "127.0.0.1:8080"
+          curl --fail --silent http://127.0.0.1:8080/health/ready | jq -e '.status == "UP"'
+          docker compose down
+          pwsh -NoProfile -File ./scripts/start.ps1
+          test "$config_hash" = "$(sha256sum .env)"
+          curl --fail --silent http://127.0.0.1:8080/health/ready | jq -e '.status == "UP"'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
